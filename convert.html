@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Converter</title>
+  <style>
+    body { margin: 0; padding: 20px; background: #f0f0f0; }
+    canvas { border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h2>Converting SVG to PNG...</h2>
+  <canvas id="canvas" width="1024" height="1024"></canvas>
+  <div id="download"></div>
+  
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const svg = `<svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="#1a1a2e"/>
+  <circle cx="512" cy="512" r="380" fill="#10d5c2" opacity="0.15"/>
+  <circle cx="512" cy="512" r="320" fill="#10d5c2" opacity="0.25"/>
+  <path d="M 512 280 L 720 440 L 720 680 L 304 680 L 304 440 Z" fill="none" stroke="#10d5c2" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M 512 280 L 720 440" fill="none" stroke="#10d5c2" stroke-width="28" stroke-linecap="round"/>
+  <rect x="440" y="540" width="144" height="140" fill="#10d5c2"/>
+  <g transform="translate(650, 350)">
+    <path d="M 0 -40 L 35 0 L 0 40 M 35 0 L -30 0" fill="none" stroke="#16f2d8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="512" y="820" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#10d5c2" text-anchor="middle">immonav</text>
+</svg>`;
+    
+    const img = new Image();
+    const blob = new Blob([svg], {type: 'image/svg+xml'});
+    const url = URL.createObjectURL(blob);
+    
+    img.onload = function() {
+      ctx.drawImage(img, 0, 0);
+      canvas.toBlob(function(blob) {
+        const link = document.createElement('a');
+        link.download = 'immonav_icon.png';
+        link.href = URL.createObjectURL(blob);
+        link.textContent = 'Download Icon (Right-click → Save As)';
+        link.style.fontSize = '20px';
+        document.getElementById('download').appendChild(link);
+        
+        // Also try to download via fetch for server-side
+        canvas.toBlob(function(blob) {
+          console.log('PNG blob created, size:', blob.size);
+        }, 'image/png');
+      }, 'image/png');
+    };
+    
+    img.src = url;
+  </script>
+</body>
+</html>

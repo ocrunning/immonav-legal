@@ -1,0 +1,21 @@
+<svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dark background -->
+  <rect width="1024" height="1024" fill="#1a1a2e"/>
+  
+  <!-- Teal circle background -->
+  <circle cx="512" cy="512" r="380" fill="#10d5c2" opacity="0.15"/>
+  <circle cx="512" cy="512" r="320" fill="#10d5c2" opacity="0.25"/>
+  
+  <!-- House icon -->
+  <path d="M 512 280 L 720 440 L 720 680 L 304 680 L 304 440 Z" fill="none" stroke="#10d5c2" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M 512 280 L 720 440" fill="none" stroke="#10d5c2" stroke-width="28" stroke-linecap="round"/>
+  <rect x="440" y="540" width="144" height="140" fill="#10d5c2"/>
+  
+  <!-- Navigation arrow -->
+  <g transform="translate(650, 350)">
+    <path d="M 0 -40 L 35 0 L 0 40 M 35 0 L -30 0" fill="none" stroke="#16f2d8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="512" y="820" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#10d5c2" text-anchor="middle">immonav</text>
+</svg>
